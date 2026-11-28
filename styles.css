@@ -164,25 +164,24 @@ header {
 }
 .petal-ambient {
   position: absolute;
-  top: -65px;
-  right: -75px;
-  width: 440px;
-  height: 440px;
+  top: 28px;
+  right: 12px;
+  width: 480px;
+  height: 220px;
   pointer-events: none;
-  opacity: 0.14;
+  opacity: 0.42;
   z-index: 0;
-  will-change: transform;
+  overflow: visible;
 }
 .petal-ambient svg {
   width: 100%;
   height: 100%;
-  animation: petalDrift 46s linear infinite;
-  transform-origin: center center;
+  overflow: visible;
+  display: block;
 }
-@keyframes petalDrift {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.04); }
-  100% { transform: rotate(360deg) scale(1); }
+.unfurl-petal {
+  will-change: transform;
+  transform-box: view-box;
 }
 
 .hero-grid {
@@ -684,5 +683,5 @@ footer {
   .hero-grid, .doctor-grid, .book-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
   .nav-actions .hide-mobile { display: none; }
-  .petal-ambient { width: 300px; height: 300px; top: -40px; right: -60px; }
+  .petal-ambient { width: 320px; height: 170px; top: 14px; right: -20px; }
 }

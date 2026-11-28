@@ -83,22 +83,16 @@ const TREATMENTS = [
   }
 ];
 
+const PETAL_COUNT = 12;
+
 const PETAL_SVG_AMBIENT = `
-  <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g transform="translate(100,100)">
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#F8B817" transform="rotate(0)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#E88A1A" transform="rotate(30)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#F8B817" transform="rotate(60)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#E88A1A" transform="rotate(90)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#F8B817" transform="rotate(120)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#E88A1A" transform="rotate(150)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#F8B817" transform="rotate(180)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#E88A1A" transform="rotate(210)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#F8B817" transform="rotate(240)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#E88A1A" transform="rotate(270)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#F8B817" transform="rotate(300)"/>
-      <path d="M0,-88 C18,-62 22,-28 0,0 C-22,-28 -18,-62 0,-88 Z" fill="#E88A1A" transform="rotate(330)"/>
-      <circle cx="0" cy="0" r="14" fill="#FAF7F2"/>
+  <svg viewBox="-260 -110 520 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g id="marigoldUnfurlGroup">
+      ${Array.from({ length: PETAL_COUNT }, (_, i) => {
+        const fill = i % 2 === 0 ? '#F8B817' : '#E88A1A';
+        return `<path class="unfurl-petal" data-index="${i}" d="M0,-68 C14,-46 16,-20 0,0 C-16,-20 -14,-46 0,-68 Z" fill="${fill}" />`;
+      }).join('')}
+      <circle id="marigoldCore" cx="0" cy="0" r="10" fill="#FAF7F2" stroke="#E88A1A" stroke-width="2" />
     </g>
   </svg>
 `;
@@ -219,8 +213,46 @@ function initScrollPetal() {
   const ambient = document.getElementById('ambientPetal');
   if (!ambient) return;
   ambient.innerHTML = PETAL_SVG_AMBIENT;
+
+  const petals = Array.from(ambient.querySelectorAll('.unfurl-petal'));
+  const core = ambient.querySelector('#marigoldCore');
+  const total = petals.length || PETAL_COUNT;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let ticking = false;
+
+  function updateUnfurl() {
+    ticking = false;
+    const maxScroll = 320;
+    const raw = reducedMotion ? 0 : Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    const t = 1 - Math.pow(1 - raw, 3);
+
+    petals.forEach((petal, idx) => {
+      const circleAngle = (idx - (total - 1) / 2) * (360 / total);
+      const lineX = (idx - (total - 1) / 2) * 38;
+      const lineY = 12;
+
+      const angle = circleAngle * (1 - t);
+      const tx = lineX * t;
+      const ty = lineY * t;
+      const scaleY = 1 - 0.28 * t;
+
+      petal.setAttribute(
+        'transform',
+        `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) rotate(${angle.toFixed(2)}) scale(1, ${scaleY.toFixed(3)})`
+      );
+    });
+
+    if (core) {
+      core.setAttribute('opacity', (1 - t).toFixed(2));
+    }
+  }
+
+  updateUnfurl();
   window.addEventListener('scroll', () => {
-    const offset = Math.min(window.scrollY * 0.14, 90);
-    ambient.style.transform = `translateY(${offset}px)`;
+    if (!ticking) {
+      window.requestAnimationFrame(updateUnfurl);
+      ticking = true;
+    }
   }, { passive: true });
 }
