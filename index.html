@@ -150,6 +150,7 @@
       transition: all 0.18s ease;
     }
     .btn-primary:hover { background: var(--espresso-deep); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
     /* Container */
     .container {
@@ -808,7 +809,6 @@
   <main class="container">
     <!-- Hero Section -->
     <section class="hero">
-      <!-- Ambient Marigold Petal Bloom matching logo petals -->
       <div class="petal-ambient" id="ambientPetal" aria-hidden="true">
         <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(100,100)">
@@ -1063,6 +1063,9 @@
   </div>
 
   <script>
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const SHEET_WEBHOOK_URL = 'Phttps://script.google.com/macros/s/AKfycbxicgtxMoUfckciwJKWILHenzblz6wWjL-ZEV61FhKhMa8UuC3NsJIAbaL7ChVs-WpHCA/exec';
+
     const TREATMENTS = [
       {
         id: 'consult',
@@ -1261,34 +1264,68 @@
       document.getElementById('bookingModal').classList.remove('open');
     }
 
-    function handleBookingSubmit(e) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('visitDate').value = tomorrow.toISOString().split('T')[0];
+
+    async function handleBookingSubmit(e) {
       e.preventDefault();
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.textContent;
+
       const name = document.getElementById('patientName').value.trim();
       const phone = document.getElementById('patientPhone').value.trim();
       const date = document.getElementById('visitDate').value;
       const slot = document.getElementById('timeSlot').value;
+      const visitType = document.getElementById('visitType').value;
+      const notes = document.getElementById('skinNotes').value.trim();
+
       const chosen = TREATMENTS.filter(t => selectedIds.has(t.id));
       const servicesText = chosen.length ? chosen.map(c => c.name).join(', ') : 'General Skin & Hair Consultation';
-
       const ref = 'MSC-' + Math.floor(1000 + Math.random() * 9000);
-      document.getElementById('refCode').textContent = ref;
-      document.getElementById('confirmText').innerHTML =
-        `Thank you, <strong>${name}</strong>. Your request for <strong>${servicesText}</strong> on <strong>${date}</strong> (${slot}) is queued for reception confirmation at <strong>${phone}</strong>.`;
-      document.getElementById('confirmBox').classList.add('show');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Logging Request...';
+
+      try {
+        if (SHEET_WEBHOOK_URL && SHEET_WEBHOOK_URL.startsWith('http')) {
+          await fetch(SHEET_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              ref,
+              name,
+              phone,
+              services: servicesText,
+              date,
+              slot,
+              visitType,
+              notes
+            })
+          });
+        }
+
+        document.getElementById('refCode').textContent = ref;
+        document.getElementById('confirmText').innerHTML =
+          `Thank you, <strong>${name}</strong>. Your request for <strong>${servicesText}</strong> on <strong>${date}</strong> (${slot}) is queued for reception confirmation at <strong>${phone}</strong>.`;
+        document.getElementById('confirmBox').classList.add('show');
+        e.target.reset();
+        document.getElementById('visitDate').value = tomorrow.toISOString().split('T')[0];
+      } catch (err) {
+        alert('Could not log request right now. Please call +91 85905 95176 directly.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
     }
 
-    // Subtle scroll parallax on ambient marigold petals
     const ambientPetal = document.getElementById('ambientPetal');
     window.addEventListener('scroll', () => {
       if (!ambientPetal) return;
       const offset = Math.min(window.scrollY * 0.14, 90);
       ambientPetal.style.transform = `translateY(${offset}px)`;
     }, { passive: true });
-
-    // Set default date to tomorrow
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    document.getElementById('visitDate').value = tomorrow.toISOString().split('T')[0];
 
     renderTreatments();
     updateStickyBar();
