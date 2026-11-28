@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treatments &amp; Procedures | Marigold Skin Clinic — Kasaragod</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-strip">
+    Karandakkad, Kasaragod &nbsp;·&nbsp; <span>Select treatments to carry into your appointment request</span>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-wrap"><img src="logo.jpg" alt="Marigold Skin Clinic Logo" /></div>
+        <div class="brand-text">
+          <strong>Marigold Skin Clinic</strong>
+          <small>Clinical &amp; Aesthetic Menu</small>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="treatments.html" class="active">Treatments</a>
+        <a href="doctor.html">Dr. Surya &amp; Care</a>
+        <a href="book.html">Book Visit</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="book.html" class="btn-primary">Proceed to Booking</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <div class="petal-ambient" id="ambientPetal" aria-hidden="true"></div>
+      <div style="position:relative;z-index:1;">
+        <div class="eyebrow">Clinical Menu</div>
+        <h1>Dermatology &amp; <em>aesthetic treatments</em></h1>
+        <p>Filter by concern or search by procedure name. Any services you select are saved automatically for your appointment request.</p>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;">
+      <div class="controls-bar">
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-cat="All">All Services</button>
+          <button class="pill" data-cat="Consultation">Consultation</button>
+          <button class="pill" data-cat="Acne & Pigmentation">Acne &amp; Pigmentation</button>
+          <button class="pill" data-cat="Glow & Rejuvenation">Glow &amp; Rejuvenation</button>
+          <button class="pill" data-cat="Laser & Hair">Laser &amp; Hair</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search peel, acne, laser, hair, facial..." />
+        </div>
+      </div>
+      <div class="treatment-grid" id="treatmentGrid"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--espresso);">Marigold Skin Clinic</strong><br>
+        Ashwini Nagar, Karandakkad, Kasaragod – 671121
+        <div class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="doctor.html">Dr. Surya &amp; FAQs</a>
+          <a href="book.html">Book Appointment</a>
+          <a href="privacy.html">Patient Privacy</a>
+        </div>
+      </div>
+      <div>Phone: <a href="tel:+918590595176" style="text-decoration:underline;">+91 85905 95176</a></div>
+    </div>
+  </footer>
+
+  <div class="sticky-bar hidden" id="stickyBar">
+    <div class="sticky-info">
+      <strong id="stickyCount">1 Service Selected</strong>
+      <span id="stickyNames">General Skin &amp; Hair Consultation</span>
+    </div>
+    <a href="book.html" class="btn-marigold">Request Slot →</a>
+  </div>
+
+  <script src="clinic-app.js"></script>
+  <script>
+    initScrollPetal();
+    let activeCat = 'All';
+    let currentQuery = '';
+
+    function refreshMenu() {
+      renderCatalog({ filterCat: activeCat, query: currentQuery, containerId: 'treatmentGrid' });
+    }
+
+    document.getElementById('filterPills').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('pill')) return;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      activeCat = e.target.dataset.cat;
+      refreshMenu();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      currentQuery = e.target.value;
+      refreshMenu();
+    });
+
+    refreshMenu();
+    updateStickyBar();
+  </script>
+</body>
+</html>
