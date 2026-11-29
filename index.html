@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marigold Skin Clinic | Medical & Aesthetic Dermatology — Kasaragod</title>
-  <meta name="description" content="Medical dermatology, chemical peels, laser hair reduction, HydraFacial, and PRP therapy led by Dr. Surya at Karandakkad, Kasaragod." />
+  <title>Marigold Skin Clinic | Medical &amp; Aesthetic Dermatology — Kasaragod</title>
+  <meta name="description" content="Medical dermatology, chemical peels, laser hair reduction, HydraFacial, and PRP therapy led by Dr. Surya & clinical team at Karandakkad, Kasaragod." />
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html" class="active">Home</a>
         <a href="treatments.html">Treatments</a>
-        <a href="doctor.html">Dr. Surya &amp; Care</a>
+        <a href="doctor.html">Doctors &amp; Care</a>
         <a href="book.html">Book Visit</a>
       </nav>
       <div class="nav-actions">
@@ -38,31 +38,58 @@
         <a href="book.html" class="btn-primary">Book Appointment</a>
       </div>
     </div>
+    <nav class="mobile-subnav" aria-label="Mobile Navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="treatments.html">Treatments</a>
+      <a href="doctor.html">Doctors</a>
+      <a href="book.html">Book Slot</a>
+    </nav>
   </header>
 
   <main class="container">
     <section class="hero">
       <div class="petal-ambient" id="ambientPetal" aria-hidden="true"></div>
+
+      <!-- Top Search Bar -->
+      <div class="hero-search-bar" role="search">
+        <span class="hero-search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          id="homeTopSearch"
+          placeholder="Search treatments, acne, chemical peel, laser hair, PRP..."
+          aria-label="Search clinic treatments"
+        />
+        <a href="treatments.html" class="btn-primary" style="padding:7px 14px;font-size:0.78rem;">Browse All</a>
+      </div>
+
       <div class="hero-grid">
         <div>
           <div class="eyebrow">Ashwini Nagar · Karandakkad, Kasaragod</div>
           <h1>Evidence-led <em>skin, hair &amp; laser</em> care tailored to your skin.</h1>
           <p class="hero-lead">
-            Led by Dr. Surya, Marigold Skin Clinic pairs clinical dermatology with medical-grade aesthetic procedures—from acne and pigmentation care to chemical peels, HydraFacial, PRP, and laser hair reduction.
+            Led by Dr. Surya and our clinical dermatology team, Marigold Skin Clinic pairs medical skin diagnosis with aesthetic procedures—from acne and pigmentation care to peels, HydraFacial, PRP, and laser hair reduction.
           </p>
+
+          <div class="quick-nav-strip">
+            <a href="#featuredServices" class="quick-chip">1. Core Treatments</a>
+            <a href="#clinicDoctors" class="quick-chip">2. Meet Our Doctors</a>
+            <a href="#clinicTimings" class="quick-chip">3. Timings &amp; Map</a>
+            <a href="book.html" class="quick-chip">4. Request a Slot →</a>
+          </div>
+
           <div class="hero-cta-row">
             <a href="book.html" class="btn-primary">Schedule Consultation</a>
-            <a href="treatments.html" class="btn-outline">Full Treatment Menu</a>
-            <a href="doctor.html" class="btn-outline">Meet Dr. Surya</a>
+            <a href="treatments.html" class="btn-outline">Full Treatment Menu (8)</a>
           </div>
+
           <div class="trust-strip">
             <div class="trust-item"><strong>4.9 ★</strong> Patient Rating (113+ Reviews)</div>
-            <div class="trust-item"><strong>Dr. Surya</strong> Diagnosis-First Care</div>
-            <div class="trust-item"><strong>Sunday</strong> Consultations Available</div>
+            <div class="trust-item"><strong>2 Doctors</strong> Dedicated Clinical Care</div>
+            <div class="trust-item"><strong>Sunday</strong> Consultations Open</div>
           </div>
         </div>
 
-        <aside class="clinic-card">
+        <aside class="clinic-card" id="clinicTimings">
           <div class="clinic-card-header">
             <div>
               <strong style="font-size:0.95rem;color:var(--espresso);">Clinic Desk &amp; Timings</strong>
@@ -94,15 +121,74 @@
       </div>
     </section>
 
-    <section class="section" style="border-bottom:none;">
+    <!-- Featured / Live-Searchable Services -->
+    <section class="section" id="featuredServices">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Featured Care</div>
-          <h2>Core Consultations &amp; Procedures</h2>
+          <div class="eyebrow">Clinical &amp; Aesthetic Menu</div>
+          <h2 id="homeCatalogHeading">Core Consultations &amp; Procedures</h2>
         </div>
-        <a href="treatments.html" class="btn-outline">View All 8 Services →</a>
+        <a href="treatments.html" class="btn-outline">Open Full Filterable Menu →</a>
       </div>
       <div class="treatment-grid" id="homeFeaturedGrid"></div>
+    </section>
+
+    <!-- Two-Doctor Team Preview (With Second Doctor Placeholders) -->
+    <section class="section" id="clinicDoctors" style="border-bottom:none;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Clinical Leadership</div>
+          <h2>Two-Doctor Dermatology &amp; Aesthetic Team</h2>
+        </div>
+        <a href="doctor.html" class="btn-outline">Care Standards &amp; FAQs →</a>
+      </div>
+
+      <div class="doctors-pair-grid">
+        <article class="doc-profile-card">
+          <div>
+            <div class="doc-profile-top">
+              <img
+                src="doctor.jpg"
+                alt="Dr. Surya — Consultant Dermatologist"
+                class="doc-avatar"
+                onerror="this.outerHTML='<div class=&quot;doc-monogram&quot;>DS</div>';"
+              />
+              <div>
+                <div class="doc-role">Consultant Dermatologist</div>
+                <h3>Dr. Surya</h3>
+              </div>
+            </div>
+            <p>
+              Focuses on clinical diagnosis of acne, pigmentation disorders, hair fall, and tailored multi-session laser and chemical peel protocols.
+            </p>
+          </div>
+          <div class="doc-tags">
+            <span class="doc-tag">Clinical Dermatology</span>
+            <span class="doc-tag">Laser &amp; Peel Protocols</span>
+            <span class="doc-tag">Diagnosis-First Care</span>
+          </div>
+        </article>
+
+        <article class="doc-profile-card">
+          <div>
+            <div class="doc-profile-top">
+              <div class="doc-monogram">DR</div>
+              <div>
+                <div class="doc-role">[Co-Consultant Role · Placeholder]</div>
+                <h3>[Dr. Name · Placeholder]</h3>
+              </div>
+            </div>
+            <p>
+              [Doctor bio placeholder — e.g., Specializes in aesthetic skin rejuvenation, Medi-Facials, pediatric/family skin consultations, and personalized post-procedure care.]
+            </p>
+          </div>
+          <div class="doc-tags">
+            <span class="doc-tag">[Specialty 1 · Placeholder]</span>
+            <span class="doc-tag">[Specialty 2 · Placeholder]</span>
+            <span class="doc-tag">[OPD Days · Placeholder]</span>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
@@ -113,7 +199,7 @@
         Mallya City Hospital Street, Ashwini Nagar, Karandakkad, Kasaragod – 671121
         <div class="footer-nav">
           <a href="treatments.html">Treatments</a>
-          <a href="doctor.html">Dr. Surya &amp; FAQs</a>
+          <a href="doctor.html">Doctors &amp; FAQs</a>
           <a href="book.html">Book Appointment</a>
           <a href="privacy.html">Patient Privacy</a>
         </div>
@@ -138,6 +224,19 @@
     initScrollPetal();
     renderCatalog({ limit: 3, containerId: 'homeFeaturedGrid' });
     updateStickyBar();
+
+    const homeTopSearch = document.getElementById('homeTopSearch');
+    const homeHeading = document.getElementById('homeCatalogHeading');
+    homeTopSearch.addEventListener('input', (e) => {
+      const q = e.target.value;
+      if (q.trim()) {
+        homeHeading.textContent = `Matching Services for "${q.trim()}"`;
+        renderCatalog({ limit: null, query: q, containerId: 'homeFeaturedGrid' });
+      } else {
+        homeHeading.textContent = 'Core Consultations & Procedures';
+        renderCatalog({ limit: 3, query: '', containerId: 'homeFeaturedGrid' });
+      }
+    });
   </script>
 </body>
 </html>

@@ -6,7 +6,7 @@ const TREATMENTS = [
     name: 'General Skin & Hair Consultation',
     category: 'Consultation',
     duration: '20 mins · In-Clinic',
-    desc: 'Comprehensive dermatological evaluation by Dr. Surya for acute or chronic skin, nail, and scalp conditions.',
+    desc: 'Comprehensive dermatological evaluation by Dr. Surya & clinical team for acute or chronic skin, nail, and scalp conditions.',
     note: 'Recommended first step before peels or laser sessions',
     price: '₹400',
     priceSub: 'Consultation fee'
@@ -83,17 +83,16 @@ const TREATMENTS = [
   }
 ];
 
-const PETAL_COUNT = 10;
+const PETAL_COUNT = 12;
 
-// Plump, rounded marigold petal anchored at (0,0) with tip at (0,-78)
 const PETAL_SVG_AMBIENT = `
-  <svg viewBox="-260 -110 420 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g id="marigoldFlowerCascade">
+  <svg viewBox="-320 -170 640 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g id="marigoldUnfurlGroup">
       ${Array.from({ length: PETAL_COUNT }, (_, i) => {
         const fill = i % 2 === 0 ? '#F8B817' : '#E88A1A';
-        return `<path class="unfurl-petal" data-index="${i}" d="M0,0 C-24,-22 -22,-62 0,-78 C22,-62 24,-22 0,0 Z" fill="${fill}" />`;
+        return `<path class="unfurl-petal" data-index="${i}" d="M0,-124 C28,-86 32,-34 0,-8 C-32,-34 -28,-86 0,-124 Z" fill="${fill}" fill-opacity="0.88" />`;
       }).join('')}
-      <circle id="marigoldFlowerCenter" cx="0" cy="0" r="16" fill="#FAF7F2" stroke="#E88A1A" stroke-width="2.5" />
+      <circle id="marigoldCore" cx="0" cy="0" r="22" fill="#FAF7F2" stroke="#E88A1A" stroke-width="2.2" />
     </g>
   </svg>
 `;
@@ -134,6 +133,29 @@ function sanitizeSheetCell(val) {
 }
 
 const selectedIds = loadSelectedIds();
+let petalPulseBoost = 0;
+let pulseFrameId = null;
+
+function triggerPetalPulse() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
+
+  petalPulseBoost = 1;
+  if (pulseFrameId) cancelAnimationFrame(pulseFrameId);
+
+  function decayPulse() {
+    petalPulseBoost *= 0.88;
+    if (window.__marigoldUpdateUnfurl) window.__marigoldUpdateUnfurl();
+    if (petalPulseBoost > 0.015) {
+      pulseFrameId = requestAnimationFrame(decayPulse);
+    } else {
+      petalPulseBoost = 0;
+      if (window.__marigoldUpdateUnfurl) window.__marigoldUpdateUnfurl();
+    }
+  }
+
+  pulseFrameId = requestAnimationFrame(decayPulse);
+}
 
 function toggleSelect(id, onAfterChange) {
   if (selectedIds.has(id)) {
@@ -144,6 +166,7 @@ function toggleSelect(id, onAfterChange) {
   saveSelectedIds(selectedIds);
   if (typeof onAfterChange === 'function') onAfterChange();
   updateStickyBar();
+  triggerPetalPulse();
 }
 
 function updateStickyBar() {
@@ -216,69 +239,52 @@ function initScrollPetal() {
   ambient.innerHTML = PETAL_SVG_AMBIENT;
 
   const petals = Array.from(ambient.querySelectorAll('.unfurl-petal'));
-  const centerDot = ambient.querySelector('#marigoldFlowerCenter');
+  const core = ambient.querySelector('#marigoldCore');
   const total = petals.length || PETAL_COUNT;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Full, noticeable flower right at the top (scroll = 0)
-  const initialFlowerScale = 1.38;
-  const initialFlowerOpacity = 0.52;
-
   let ticking = false;
 
-  function updateFlowerCascade() {
+  function updateUnfurl() {
     ticking = false;
-    const maxScroll = 380;
+    const maxScroll = 680;
     const raw = reducedMotion ? 0 : Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-    const t = 1 - Math.pow(1 - raw, 2.0);
+    const t = 1 - Math.pow(1 - raw, 2.2);
+
+    // Graceful S-curve along the vertical descent (sinusoidal bend so it curves smoothly)
+    const sCurveX = Math.sin(t * Math.PI * 1.35) * 44 * t;
 
     petals.forEach((petal, idx) => {
-      const rank = idx / (total - 1); // 0 = top petal, 1 = bottom petal
+      const normalized = (idx - (total - 1) / 2) / ((total - 1) / 2); // -1 to +1
+      const baseAngle = (idx - (total - 1) / 2) * (360 / total);
 
-      // Smooth peel from flower ring into a wide sweeping downward curve
-      const peel = Math.min(Math.max((t - rank * 0.22) / 0.78, 0), 1);
-      const easePeel = 1 - Math.pow(1 - peel, 2.2);
+      const tx = sCurveX + normalized * 92 * t + Math.sin(t * Math.PI) * 14 * normalized;
+      const ty = 390 * t + Math.sin(t * Math.PI) * 20;
 
-      // Wide sweeping curve to the left and back into a gentle S-arc as petals descend
-      const curveArc = Math.sin(rank * Math.PI * 0.92);
-      const xPos = -curveArc * 135 * easePeel;
-      const yPos = easePeel * (idx * 27 + 26);
-
-      // Rotate smoothly so petals sweep outward/downward along the curve
-      const flowerAngle = idx * (360 / total);
-      const targetAngle = 152 + rank * 38;
-      const angle = flowerAngle * (1 - easePeel) + targetAngle * easePeel;
-
-      // Grow width + height dramatically toward the bottom petal (biggest at bottom)
-      const growthFactor = Math.pow(rank, 1.45);
-      const endScaleY = 1.05 + growthFactor * 3.15; // up to ~4.2x tall at bottom
-      const endScaleX = 1.15 + growthFactor * 3.55; // extra wide (~4.7x wide at bottom)
-
-      const scaleY = initialFlowerScale * (1 - easePeel) + endScaleY * easePeel;
-      const scaleX = initialFlowerScale * (1 - easePeel) + endScaleX * easePeel;
-
-      // Gently tone down opacity at the end of motion without fading away
-      const startOpacity = initialFlowerOpacity;
-      const endOpacity = 0.36 - rank * 0.09; // ~0.36 at top down to ~0.27 at bottom
-      const opacity = startOpacity * (1 - easePeel) + endOpacity * easePeel;
+      const angle = baseAngle + t * 36 + Math.sin(t * Math.PI * 1.2) * 12 * normalized;
+      const petalScale = 1 + t * 0.96 + petalPulseBoost * 0.16;
 
       petal.setAttribute(
         'transform',
-        `translate(${xPos.toFixed(2)}, ${yPos.toFixed(2)}) rotate(${angle.toFixed(2)}) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`
+        `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) rotate(${angle.toFixed(2)}) scale(${petalScale.toFixed(3)})`
       );
-      petal.setAttribute('opacity', opacity.toFixed(3));
     });
 
-    if (centerDot) {
-      centerDot.setAttribute('transform', `scale(${initialFlowerScale.toFixed(2)})`);
-      centerDot.setAttribute('opacity', (initialFlowerOpacity * (1 - t * 0.9)).toFixed(3));
+    if (core) {
+      const coreOpacity = Math.max(0, 1 - t * 2.4);
+      const coreScale = Math.max(0.01, 1 - t * 0.85);
+      core.setAttribute('transform', `scale(${coreScale.toFixed(3)})`);
+      core.setAttribute('opacity', coreOpacity.toFixed(2));
+      core.style.visibility = coreOpacity <= 0.02 ? 'hidden' : 'visible';
     }
   }
 
-  updateFlowerCascade();
+  window.__marigoldUpdateUnfurl = updateUnfurl;
+  updateUnfurl();
+
   window.addEventListener('scroll', () => {
     if (!ticking) {
-      window.requestAnimationFrame(updateFlowerCascade);
+      window.requestAnimationFrame(updateUnfurl);
       ticking = true;
     }
   }, { passive: true });
