@@ -85,15 +85,15 @@ const TREATMENTS = [
 
 const PETAL_COUNT = 10;
 
-// Each petal is anchored at (0,0) with its base at the center of the flower and tip pointing outward
+// Plump, rounded marigold petal anchored at (0,0) with tip at (0,-78)
 const PETAL_SVG_AMBIENT = `
-  <svg viewBox="-150 -80 300 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg viewBox="-260 -110 420 500" fill="none" xmlns="http://www.w3.org/2000/svg">
     <g id="marigoldFlowerCascade">
       ${Array.from({ length: PETAL_COUNT }, (_, i) => {
         const fill = i % 2 === 0 ? '#F8B817' : '#E88A1A';
-        return `<path class="unfurl-petal" data-index="${i}" d="M0,0 C-15,-22 -13,-54 0,-74 C13,-54 15,-22 0,0 Z" fill="${fill}" />`;
+        return `<path class="unfurl-petal" data-index="${i}" d="M0,0 C-24,-22 -22,-62 0,-78 C22,-62 24,-22 0,0 Z" fill="${fill}" />`;
       }).join('')}
-      <circle id="marigoldFlowerCenter" cx="0" cy="0" r="14" fill="#FAF7F2" stroke="#E88A1A" stroke-width="2.5" />
+      <circle id="marigoldFlowerCenter" cx="0" cy="0" r="16" fill="#FAF7F2" stroke="#E88A1A" stroke-width="2.5" />
     </g>
   </svg>
 `;
@@ -220,56 +220,58 @@ function initScrollPetal() {
   const total = petals.length || PETAL_COUNT;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Slightly bigger starting flower at scroll = 0
-  const initialFlowerScale = 1.28;
-  const initialFlowerOpacity = 0.46;
+  // Full, noticeable flower right at the top (scroll = 0)
+  const initialFlowerScale = 1.38;
+  const initialFlowerOpacity = 0.52;
 
   let ticking = false;
 
   function updateFlowerCascade() {
     ticking = false;
-    const maxScroll = 360;
+    const maxScroll = 380;
     const raw = reducedMotion ? 0 : Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-    const t = 1 - Math.pow(1 - raw, 2.2);
+    const t = 1 - Math.pow(1 - raw, 2.0);
 
     petals.forEach((petal, idx) => {
-      const rank = idx / (total - 1); // 0 = first/top petal, 1 = last/bottom petal
+      const rank = idx / (total - 1); // 0 = top petal, 1 = bottom petal
 
-      // At t = 0: arranged around (0, 0) in a complete flower ring
+      // Smooth peel from flower ring into a wide sweeping downward curve
+      const peel = Math.min(Math.max((t - rank * 0.22) / 0.78, 0), 1);
+      const easePeel = 1 - Math.pow(1 - peel, 2.2);
+
+      // Wide sweeping curve to the left and back into a gentle S-arc as petals descend
+      const curveArc = Math.sin(rank * Math.PI * 0.92);
+      const xPos = -curveArc * 135 * easePeel;
+      const yPos = easePeel * (idx * 27 + 26);
+
+      // Rotate smoothly so petals sweep outward/downward along the curve
       const flowerAngle = idx * (360 / total);
-
-      // Staggered peel-off along a gentle curved downward path
-      const peel = Math.min(Math.max((t - rank * 0.25) / 0.75, 0), 1);
-      const easePeel = 1 - Math.pow(1 - peel, 2.3);
-
-      // Overlapping downward cascade along a subtle S-curve
-      const xPos = Math.sin(rank * Math.PI * 0.9) * 46 * easePeel;
-      const yPos = easePeel * (idx * 25 + 24);
-
-      // Rotate toward pointing downward (180deg) with gentle curve tilt
-      const targetAngle = 165 + rank * 25;
+      const targetAngle = 152 + rank * 38;
       const angle = flowerAngle * (1 - easePeel) + targetAngle * easePeel;
 
-      // Start as a slightly bigger flower, then grow drastically larger toward the bottom petal
-      const startScale = initialFlowerScale;
-      const endScale = 0.95 + Math.pow(rank, 1.55) * 2.55; // up to ~3.5x at the bottom petal
-      const scale = startScale * (1 - easePeel) + endScale * easePeel;
+      // Grow width + height dramatically toward the bottom petal (biggest at bottom)
+      const growthFactor = Math.pow(rank, 1.45);
+      const endScaleY = 1.05 + growthFactor * 3.15; // up to ~4.2x tall at bottom
+      const endScaleX = 1.15 + growthFactor * 3.55; // extra wide (~4.7x wide at bottom)
 
-      // Start visible, tone down slightly at the end of motion (0.46 -> ~0.27)
+      const scaleY = initialFlowerScale * (1 - easePeel) + endScaleY * easePeel;
+      const scaleX = initialFlowerScale * (1 - easePeel) + endScaleX * easePeel;
+
+      // Gently tone down opacity at the end of motion without fading away
       const startOpacity = initialFlowerOpacity;
-      const endOpacity = 0.34 - rank * 0.08; // ~0.34 near top to ~0.26 at bottom
+      const endOpacity = 0.36 - rank * 0.09; // ~0.36 at top down to ~0.27 at bottom
       const opacity = startOpacity * (1 - easePeel) + endOpacity * easePeel;
 
       petal.setAttribute(
         'transform',
-        `translate(${xPos.toFixed(2)}, ${yPos.toFixed(2)}) rotate(${angle.toFixed(2)}) scale(${scale.toFixed(3)})`
+        `translate(${xPos.toFixed(2)}, ${yPos.toFixed(2)}) rotate(${angle.toFixed(2)}) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`
       );
       petal.setAttribute('opacity', opacity.toFixed(3));
     });
 
     if (centerDot) {
       centerDot.setAttribute('transform', `scale(${initialFlowerScale.toFixed(2)})`);
-      centerDot.setAttribute('opacity', (initialFlowerOpacity * (1 - t * 0.85)).toFixed(3));
+      centerDot.setAttribute('opacity', (initialFlowerOpacity * (1 - t * 0.9)).toFixed(3));
     }
   }
 
