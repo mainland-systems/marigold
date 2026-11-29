@@ -164,12 +164,11 @@ header {
 }
 .petal-ambient {
   position: absolute;
-  top: 28px;
-  right: 12px;
-  width: 480px;
-  height: 220px;
+  top: 6px;
+  right: 8px;
+  width: 310px;
+  height: 490px;
   pointer-events: none;
-  opacity: 0.42;
   z-index: 0;
   overflow: visible;
 }
@@ -180,7 +179,7 @@ header {
   display: block;
 }
 .unfurl-petal {
-  will-change: transform;
+  will-change: transform, opacity;
   transform-box: view-box;
 }
 
@@ -683,5 +682,5 @@ footer {
   .hero-grid, .doctor-grid, .book-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
   .nav-actions .hide-mobile { display: none; }
-  .petal-ambient { width: 320px; height: 170px; top: 14px; right: -20px; }
+  .petal-ambient { width: 220px; height: 390px; top: 8px; right: 2px; }
 }
