@@ -1,5 +1,4 @@
-const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx1cgtxMoUfckciwJKWILHenzb1z6wWjL-ZEV61FhKhMa8UuC3NsJIAbaL7ChVs-Wp/exec';
-
+const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyoiZsRemU1Du7XfzMuK_7z6Pm0h51NSo4rrtdk5h7bxsCf-aLkgMZOPXQIZHf7qZ4KRA/exec';
 const TREATMENTS = [
   {
     id: 'consult',
