@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultant Profile | Marigold Skin Clinic — Kasaragod</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-strip">
+    Karandakkad, Kasaragod &nbsp;·&nbsp; <span>Open Mon–Sat 9:00 AM – 6:00 PM &amp; Sun 9:00 AM – 5:00 PM</span>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-wrap"><img src="logo.jpg" alt="Marigold Skin Clinic Logo" /></div>
+        <div class="brand-text">
+          <strong>Marigold Skin Clinic</strong>
+          <small>House of Dermatology · Kasaragod</small>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="doctor.html" class="active">Doctors &amp; Care</a>
+        <a href="book.html">Book Visit</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+918590595176" class="btn-outline hide-mobile">Call Desk</a>
+        <a href="book.html" class="btn-primary">Book Appointment</a>
+      </div>
+    </div>
+    <nav class="mobile-subnav" aria-label="Mobile Navigation">
+      <a href="index.html">Home</a>
+      <a href="treatments.html">Treatments</a>
+      <a href="doctor.html" class="active">Doctors</a>
+      <a href="book.html">Book Slot</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <div class="petal-ambient" id="ambientPetal" aria-hidden="true"></div>
+      <div style="position:relative;z-index:1;">
+        <a href="doctor.html" class="back-pill">← Back to Doctors &amp; Care</a>
+        <div class="eyebrow" id="docRoleEyebrow">Consultant Dermatologist</div>
+        <h1 id="docNameHeading">Dr. Surya</h1>
+        <p id="docClinicSub">Marigold House of Dermatology · Karandakkad, Kasaragod</p>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;">
+      <div class="doc-detail-layout">
+        <aside class="doc-hero-aside">
+          <div class="doc-portrait-frame">
+            <img id="docPhotoImg" src="doctor.jpg" alt="Consultant Dermatologist" />
+          </div>
+          <div class="doc-aside-body">
+            <div class="doc-role" id="docRoleCard">Consultant Dermatologist</div>
+            <h2 id="docNameCard" style="font-size:1.65rem;margin-bottom:8px;">Dr. Surya</h2>
+            <p id="docShortBio" style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:16px;"></p>
+
+            <div class="info-row">
+              <span class="info-label">Clinic</span>
+              <span class="info-val">Karandakkad, Kasaragod</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Mon – Sat</span>
+              <span class="info-val">9:00 AM – 6:00 PM</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Sunday</span>
+              <span class="info-val">9:00 AM – 5:00 PM</span>
+            </div>
+
+            <div style="display:grid;gap:8px;margin-top:18px;">
+              <a id="bookWithDocBtn" href="book.html?doc=surya" class="btn-primary" style="width:100%;">
+                Request Slot with Dr. Surya →
+              </a>
+              <a href="tel:+918590595176" class="btn-outline" style="width:100%;">
+                Call Reception Desk
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <div class="doc-detail-main">
+          <div class="detail-block">
+            <div class="eyebrow">Clinical Overview</div>
+            <h2 style="font-size:1.65rem;margin-bottom:10px;">Consultation &amp; Care Philosophy</h2>
+            <p id="docFullOverview" style="font-size:0.93rem;color:var(--ink-muted);"></p>
+          </div>
+
+          <div class="detail-block">
+            <div class="eyebrow">Areas of Focus</div>
+            <h2 style="font-size:1.65rem;margin-bottom:14px;">Clinical &amp; Aesthetic Scope</h2>
+            <ul class="focus-list" id="docFocusList"></ul>
+          </div>
+
+          <div class="detail-block">
+            <div class="eyebrow">How Visits Work</div>
+            <h2 style="font-size:1.65rem;margin-bottom:14px;">Step-by-Step Patient Approach</h2>
+            <div class="approach-grid" id="docApproachGrid"></div>
+          </div>
+
+          <div class="detail-block" style="background:var(--surface-warm);border-color:var(--border-strong);">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <strong style="display:block;font-size:0.98rem;color:var(--espresso);" id="switchDocLabel">
+                  Also Practicing at Marigold House of Dermatology
+                </strong>
+                <span style="font-size:0.82rem;color:var(--ink-muted);" id="switchDocSub">
+                  View our co-consultant's profile and care focus.
+                </span>
+              </div>
+              <a id="switchDocBtn" href="doctor-detail.html?doc=sonakshi" class="btn-outline">
+                View Dr. Sonakshi Mago →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--espresso);">Marigold Skin Clinic — House of Dermatology</strong><br>
+        Mallya City Hospital Street, Ashwini Nagar, Karandakkad, Kasaragod – 671121
+        <div class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="treatments.html">Treatments</a>
+          <a href="doctor.html">Doctors &amp; Care</a>
+          <a href="book.html">Book Appointment</a>
+          <a href="privacy.html">Patient Privacy</a>
+        </div>
+      </div>
+      <div>Phone: <a href="tel:+918590595176" style="text-decoration:underline;">+91 85905 95176</a></div>
+    </div>
+  </footer>
+
+  <script src="clinic-app.js"></script>
+  <script>
+    initScrollPetal();
+
+    const params = new URLSearchParams(window.location.search);
+    const key = (params.get('doc') || 'surya').toLowerCase();
+    const doc = DOCTORS[key] || DOCTORS.surya;
+    const otherDoc = doc.id === 'surya' ? DOCTORS.sonakshi : DOCTORS.surya;
+
+    document.title = `${doc.name} | Marigold Skin Clinic — Kasaragod`;
+    document.getElementById('docRoleEyebrow').textContent = doc.role;
+    document.getElementById('docNameHeading').textContent = doc.name;
+    document.getElementById('docClinicSub').textContent = doc.clinic;
+
+    const photoImg = document.getElementById('docPhotoImg');
+    photoImg.src = doc.photo;
+    photoImg.alt = `${doc.name} — ${doc.role}`;
+
+    document.getElementById('docRoleCard').textContent = doc.role;
+    document.getElementById('docNameCard').textContent = doc.name;
+    document.getElementById('docShortBio').textContent = doc.shortBio;
+    document.getElementById('docFullOverview').textContent = doc.fullOverview;
+
+    const bookBtn = document.getElementById('bookWithDocBtn');
+    bookBtn.href = `book.html?doc=${encodeURIComponent(doc.id)}`;
+    bookBtn.textContent = `Request Slot with ${doc.name} →`;
+
+    document.getElementById('docFocusList').innerHTML = doc.focusAreas
+      .map(item => `<li><span class="focus-dot"></span><span>${item}</span></li>`)
+      .join('');
+
+    document.getElementById('docApproachGrid').innerHTML = doc.approach
+      .map((step, i) => `
+        <div class="approach-card">
+          <span class="approach-num">0${i + 1}</span>
+          <strong>${step.title}</strong>
+          <p>${step.detail}</p>
+        </div>
+      `).join('');
+
+    document.getElementById('switchDocLabel').textContent = `Meet ${otherDoc.name}`;
+    document.getElementById('switchDocSub').textContent = otherDoc.shortBio;
+    const switchBtn = document.getElementById('switchDocBtn');
+    switchBtn.href = `doctor-detail.html?doc=${encodeURIComponent(otherDoc.id)}`;
+    switchBtn.textContent = `View ${otherDoc.name} →`;
+  </script>
+</body>
+</html>

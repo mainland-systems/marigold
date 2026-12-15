@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marigold Skin Clinic | Medical &amp; Aesthetic Dermatology — Kasaragod</title>
-  <meta name="description" content="Medical dermatology, chemical peels, laser hair reduction, HydraFacial, and PRP therapy led by Dr. Surya & clinical team at Karandakkad, Kasaragod." />
+  <title>Marigold Skin Clinic | House of Dermatology — Kasaragod</title>
+  <meta name="description" content="Medical dermatology, chemical peels, laser hair reduction, HydraFacial, and PRP therapy led by Dr. Surya & Dr. Sonakshi Mago at Karandakkad, Kasaragod." />
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
         </div>
         <div class="brand-text">
           <strong>Marigold Skin Clinic</strong>
-          <small>Medical &amp; Aesthetic Dermatology</small>
+          <small>House of Dermatology · Kasaragod</small>
         </div>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -50,16 +50,16 @@
     <section class="hero">
       <div class="petal-ambient" id="ambientPetal" aria-hidden="true"></div>
 
-      <!-- Top Search Bar -->
       <div class="hero-search-bar" role="search">
         <span class="hero-search-icon" aria-hidden="true">⌕</span>
         <input
           type="text"
           id="homeTopSearch"
-          placeholder="Search treatments, acne, chemical peel, laser hair, PRP..."
+          placeholder="Search peel, acne, laser, facial, PRP..."
           aria-label="Search clinic treatments"
         />
-        <a href="treatments.html" class="btn-primary" style="padding:7px 14px;font-size:0.78rem;">Browse All</a>
+        <button type="button" class="clear-search-btn" id="clearTopSearch" style="display:none;">Clear</button>
+        <a href="treatments.html" class="btn-primary" style="padding:7px 14px;font-size:0.78rem;flex-shrink:0;">Browse All</a>
       </div>
 
       <div class="hero-grid">
@@ -67,7 +67,7 @@
           <div class="eyebrow">Ashwini Nagar · Karandakkad, Kasaragod</div>
           <h1>Evidence-led <em>skin, hair &amp; laser</em> care tailored to your skin.</h1>
           <p class="hero-lead">
-            Led by Dr. Surya and our clinical dermatology team, Marigold Skin Clinic pairs medical skin diagnosis with aesthetic procedures—from acne and pigmentation care to peels, HydraFacial, PRP, and laser hair reduction.
+            Led by Dr. Surya and Dr. Sonakshi Mago, Marigold Skin Clinic (House of Dermatology) pairs thorough clinical skin diagnosis with aesthetic procedures—from acne and pigmentation care to peels, HydraFacial, PRP, and laser hair reduction.
           </p>
 
           <div class="quick-nav-strip">
@@ -83,8 +83,8 @@
           </div>
 
           <div class="trust-strip">
-            <div class="trust-item"><strong>4.9 ★</strong> Patient Rating (113+ Reviews)</div>
-            <div class="trust-item"><strong>2 Doctors</strong> Dedicated Clinical Care</div>
+            <div class="trust-item"><strong>Medical &amp; Aesthetic</strong> Dermatology</div>
+            <div class="trust-item"><strong>Dr. Surya &amp; Dr. Sonakshi Mago</strong></div>
             <div class="trust-item"><strong>Sunday</strong> Consultations Open</div>
           </div>
         </div>
@@ -115,44 +115,38 @@
           </div>
           <div class="card-links">
             <a href="tel:+918590595176">Tap to Call</a>
-            <a href="https://maps.google.com/?q=12.5067219,74.9893233" target="_blank" rel="noopener">Open Google Maps</a>
+            <a href="https://maps.app.goo.gl/KeDgh5b7j1pF5ZybA" target="_blank" rel="noopener">Open Google Maps</a>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Featured / Live-Searchable Services -->
     <section class="section" id="featuredServices">
       <div class="section-head">
         <div>
           <div class="eyebrow">Clinical &amp; Aesthetic Menu</div>
           <h2 id="homeCatalogHeading">Core Consultations &amp; Procedures</h2>
+          <div class="result-meta" id="homeResultMeta"></div>
         </div>
         <a href="treatments.html" class="btn-outline">Open Full Filterable Menu →</a>
       </div>
       <div class="treatment-grid" id="homeFeaturedGrid"></div>
     </section>
 
-    <!-- Two-Doctor Team Preview (With Second Doctor Placeholders) -->
     <section class="section" id="clinicDoctors" style="border-bottom:none;">
       <div class="section-head">
         <div>
           <div class="eyebrow">Clinical Leadership</div>
-          <h2>Two-Doctor Dermatology &amp; Aesthetic Team</h2>
+          <h2>Consultant Dermatologists</h2>
         </div>
         <a href="doctor.html" class="btn-outline">Care Standards &amp; FAQs →</a>
       </div>
 
       <div class="doctors-pair-grid">
-        <article class="doc-profile-card">
+        <article class="doc-profile-card" data-doc="surya" tabindex="0" role="link" aria-label="View Dr. Surya profile">
           <div>
             <div class="doc-profile-top">
-              <img
-                src="doctor.jpg"
-                alt="Dr. Surya — Consultant Dermatologist"
-                class="doc-avatar"
-                onerror="this.outerHTML='<div class=&quot;doc-monogram&quot;>DS</div>';"
-              />
+              <img src="doctor.jpg" alt="Dr. Surya — Consultant Dermatologist" class="doc-avatar" />
               <div>
                 <div class="doc-role">Consultant Dermatologist</div>
                 <h3>Dr. Surya</h3>
@@ -162,30 +156,82 @@
               Focuses on clinical diagnosis of acne, pigmentation disorders, hair fall, and tailored multi-session laser and chemical peel protocols.
             </p>
           </div>
-          <div class="doc-tags">
-            <span class="doc-tag">Clinical Dermatology</span>
-            <span class="doc-tag">Laser &amp; Peel Protocols</span>
-            <span class="doc-tag">Diagnosis-First Care</span>
+          <div>
+            <div class="doc-tags">
+              <span class="doc-tag">Clinical Dermatology</span>
+              <span class="doc-tag">Laser &amp; Peel Protocols</span>
+              <span class="doc-tag">Diagnosis-First Care</span>
+            </div>
+            <a href="doctor-detail.html?doc=surya" class="doc-detail-link">View Full Profile &amp; Approach →</a>
           </div>
         </article>
 
-        <article class="doc-profile-card">
+        <article class="doc-profile-card" data-doc="sonakshi" tabindex="0" role="link" aria-label="View Dr. Sonakshi Mago profile">
           <div>
             <div class="doc-profile-top">
-              <div class="doc-monogram">DR</div>
+              <img src="doctor2.jpg" alt="Dr. Sonakshi Mago — Consultant Dermatologist" class="doc-avatar" />
               <div>
-                <div class="doc-role">[Co-Consultant Role · Placeholder]</div>
-                <h3>[Dr. Name · Placeholder]</h3>
+                <div class="doc-role">Consultant Dermatologist</div>
+                <h3>Dr. Sonakshi Mago</h3>
               </div>
             </div>
             <p>
-              [Doctor bio placeholder — e.g., Specializes in aesthetic skin rejuvenation, Medi-Facials, pediatric/family skin consultations, and personalized post-procedure care.]
+              Specializes in thorough skin and hair evaluations, clear patient-centered treatment explanations, and customized medical and aesthetic dermatology plans.
             </p>
           </div>
-          <div class="doc-tags">
-            <span class="doc-tag">[Specialty 1 · Placeholder]</span>
-            <span class="doc-tag">[Specialty 2 · Placeholder]</span>
-            <span class="doc-tag">[OPD Days · Placeholder]</span>
+          <div>
+            <div class="doc-tags">
+              <span class="doc-tag">Medical &amp; Aesthetic Care</span>
+              <span class="doc-tag">Patient-First Explanations</span>
+              <span class="doc-tag">Tailored Skin Protocols</span>
+            </div>
+            <a href="doctor-detail.html?doc=sonakshi" class="doc-detail-link">View Full Profile &amp; Approach →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;padding-top:10px;">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Clinical Standards · Karandakkad</div>
+          <h2>Why Patients Trust Marigold House of Dermatology</h2>
+        </div>
+        <a href="https://maps.app.goo.gl/KeDgh5b7j1pF5ZybA" target="_blank" rel="noopener" class="btn-outline">Read Google Reviews ↗</a>
+      </div>
+
+      <div class="doctors-pair-grid">
+        <article class="doc-profile-card" style="background:var(--surface-warm);border-color:var(--border-strong);cursor:default;">
+          <div>
+            <div class="doc-role" style="margin-bottom:8px;">Ethical &amp; Factual Care</div>
+            <h3 style="margin-bottom:10px;">Transparent Dermatology</h3>
+            <p>
+              All procedures, expected session counts, and recovery windows are explained clearly during consultation—with zero exaggerated claims and strict adherence to medical ethics.
+            </p>
+          </div>
+          <div style="font-size:0.78rem;color:var(--ink-soft);font-weight:600;">
+            Marigold House of Dermatology · Karandakkad, Kasaragod
+          </div>
+        </article>
+
+        <article class="doc-profile-card" style="cursor:default;">
+          <div>
+            <div class="doc-role" style="margin-bottom:8px;">What Every Visit Includes</div>
+            <div class="info-row">
+              <span class="info-label">1. Diagnosis First</span>
+              <span class="info-val">Root-cause skin &amp; scalp exam</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">2. Clear Timelines</span>
+              <span class="info-val">Honest session &amp; recovery guide</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">3. Sterile Standards</span>
+              <span class="info-val">Medical-grade lasers &amp; peels</span>
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <a href="book.html" style="font-size:0.82rem;font-weight:700;color:var(--amber);">Request a Consultation Slot →</a>
           </div>
         </article>
       </div>
@@ -195,7 +241,7 @@
   <footer class="container">
     <div class="footer-grid">
       <div>
-        <strong style="color:var(--espresso);">Marigold Skin Clinic</strong><br>
+        <strong style="color:var(--espresso);">Marigold Skin Clinic — House of Dermatology</strong><br>
         Mallya City Hospital Street, Ashwini Nagar, Karandakkad, Kasaragod – 671121
         <div class="footer-nav">
           <a href="treatments.html">Treatments</a>
@@ -222,20 +268,31 @@
   <script src="clinic-app.js"></script>
   <script>
     initScrollPetal();
-    renderCatalog({ limit: 3, containerId: 'homeFeaturedGrid' });
+    initDoctorCards();
+    renderCatalog({ limit: 3, containerId: 'homeFeaturedGrid', countId: 'homeResultMeta' });
     updateStickyBar();
 
     const homeTopSearch = document.getElementById('homeTopSearch');
+    const clearTopSearch = document.getElementById('clearTopSearch');
     const homeHeading = document.getElementById('homeCatalogHeading');
-    homeTopSearch.addEventListener('input', (e) => {
-      const q = e.target.value;
+
+    function syncHomeSearch() {
+      const q = homeTopSearch.value;
+      clearTopSearch.style.display = q.trim() ? 'inline-flex' : 'none';
       if (q.trim()) {
         homeHeading.textContent = `Matching Services for "${q.trim()}"`;
-        renderCatalog({ limit: null, query: q, containerId: 'homeFeaturedGrid' });
+        renderCatalog({ limit: null, query: q, containerId: 'homeFeaturedGrid', countId: 'homeResultMeta' });
       } else {
         homeHeading.textContent = 'Core Consultations & Procedures';
-        renderCatalog({ limit: 3, query: '', containerId: 'homeFeaturedGrid' });
+        renderCatalog({ limit: 3, query: '', containerId: 'homeFeaturedGrid', countId: 'homeResultMeta' });
       }
+    }
+
+    homeTopSearch.addEventListener('input', syncHomeSearch);
+    clearTopSearch.addEventListener('click', () => {
+      homeTopSearch.value = '';
+      syncHomeSearch();
+      homeTopSearch.focus();
     });
   </script>
 </body>
